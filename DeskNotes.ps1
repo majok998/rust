@@ -8,7 +8,7 @@
 # (or pass -Owner / -Repository on the command line).
 #
 # Then run from Windows (PowerShell):
-#   powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $u='https://raw.githubusercontent.com/<OWNER>/<REPO>/refs/heads/main/DeskNotes.ps1'; $p=Join-Path $env:TEMP ('DeskNotes-' + [guid]::NewGuid().ToString('N') + '.ps1'); try { iwr -UseBasicParsing $u -OutFile $p; & $p -ScriptUrl $u } finally { Remove-Item $p -Force -ErrorAction SilentlyContinue }"
+#   powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $u='https://raw.githubusercontent.com/majok998/rust/refs/heads/main/DeskNotes.ps1'; $p=Join-Path $env:TEMP ('DeskNotes-' + [guid]::NewGuid().ToString('N') + '.ps1'); try { iwr -UseBasicParsing $u -OutFile $p; & $p -ScriptUrl $u } finally { Remove-Item $p -Force -ErrorAction SilentlyContinue }"
 #
 # -ScriptUrl lets the loader take owner/repo/branch from the URL you ran, so
 # DeskNotes.ps1 and DeskNotes.dll can be uploaded to any public repo unchanged.
@@ -30,8 +30,8 @@ param(
     # DLL name in the repository (DeskNotes.dll).
     [string]$DllName = 'DeskNotes.dll',
     # GitHub repository that hosts DeskNotes.dll.
-    [string]$Owner = '',
-    [string]$Repository = '',
+    [string]$Owner = 'majok998',
+    [string]$Repository = 'rust',
     [string]$Branch = 'main',
     # Raw URL of this loader script; owner/repo/branch are taken from it when
     # $DefaultOwner/$DefaultRepository are not edited.
